@@ -106,7 +106,7 @@ details { border-top:1px solid #e0b66040; padding:.9rem 0 } summary { cursor:poi
     <h1>O seu 2027, mês a mês</h1>
     <p>Um relatório feito com o seu nome e a sua data de nascimento. Você abre no celular e volta a ele o ano todo.</p>
     <a class="botao compra-link" href="#">Quero o meu por R$ 9,99</a>
-    <p class="nota">Pagamento único. Para maiores de 18 anos.</p>
+    <p class="nota">Pagamento único, mais R$ 0,99 de taxa da Cakto. Para maiores de 18 anos.</p>
   </header>
 
   <section>
@@ -149,7 +149,7 @@ details { border-top:1px solid #e0b66040; padding:.9rem 0 } summary { cursor:poi
 
   <section>
     <h2>Como funciona</h2>
-    <ol><li>Você faz o pagamento de R$ 9,99.</li><li>Recebe o link do relatório.</li><li>Coloca o nome completo e a data de nascimento, e ele aparece na hora.</li></ol>
+    <ol><li>Você paga no Pix ou no cartão.</li><li>O relatório abre logo depois, e o link também vai para o seu e-mail.</li><li>Você coloca o nome completo e a data de nascimento, e ele aparece na hora.</li></ol>
     <p style="margin-top:.8rem">O nome e a data ficam só no seu aparelho.</p>
   </section>
 
@@ -179,8 +179,8 @@ details { border-top:1px solid #e0b66040; padding:.9rem 0 } summary { cursor:poi
   </footer>
 </main>
 <script>
-/* ============ MUDE AQUI QUANDO TIVER O LINK DE PAGAMENTO ============ */
-const COMPRA = { link: 'https://ig.me/m/numero.alma?ref=comprar--NUMERO', aviso: 'Abre uma conversa no Instagram. Mande a palavra COMPLETO.' };
+/* ============ MUDE AQUI SE O LINK DE PAGAMENTO MUDAR ============ */
+const COMPRA = { link: 'https://pay.cakto.com.br/3d6he97_1584691?utm_source=site&utm_content=ano_NUMERO', aviso: 'Pagamento pela Cakto, no Pix ou no cartão. Ela soma R$ 0,99 de taxa de serviço, e o total fica em R$ 10,98.' };
 /* ===================================================================== */
 const TITULOS = {"1": "Recomeço", "2": "Parceria", "3": "Expressão", "4": "Base", "5": "Mudança", "6": "Cuidado", "7": "Silêncio", "8": "Colheita", "9": "Encerramento", "11": "Intuição", "22": "Sonho grande"}, n = new URLSearchParams(location.search).get('n');
 document.querySelectorAll('.compra-link').forEach(a => a.href = COMPRA.link.replace('NUMERO', TITULOS[n] ? n : 0));
