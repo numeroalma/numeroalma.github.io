@@ -180,7 +180,7 @@ details { border-top:1px solid #e0b66040; padding:.9rem 0 } summary { cursor:poi
 </main>
 <script>
 /* ============ MUDE AQUI SE O LINK DE PAGAMENTO MUDAR ============ */
-const COMPRA = { link: 'https://pay.cakto.com.br/3d6he97_1584691?utm_source=site&utm_content=ano_NUMERO', aviso: 'Pagamento pela Cakto, no Pix ou no cartão. Ela soma R$ 0,99 de taxa de serviço, e o total fica em R$ 10,98.' };
+const COMPRA = { link: 'https://pay.cakto.com.br/5esctvr_1584762?utm_source=site&utm_content=ano_NUMERO', aviso: 'Pagamento pela Cakto, no Pix ou no cartão. Ela soma R$ 0,99 de taxa de serviço, e o total fica em R$ 10,98.' };
 /* ===================================================================== */
 const TITULOS = {"1": "Recomeço", "2": "Parceria", "3": "Expressão", "4": "Base", "5": "Mudança", "6": "Cuidado", "7": "Silêncio", "8": "Colheita", "9": "Encerramento", "11": "Intuição", "22": "Sonho grande"}, n = new URLSearchParams(location.search).get('n');
 document.querySelectorAll('.compra-link').forEach(a => a.href = COMPRA.link.replace('NUMERO', TITULOS[n] ? n : 0));
