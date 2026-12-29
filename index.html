@@ -128,7 +128,7 @@ const OFERTA = {
   texto: 'Estamos preparando um relatório feito com o seu nome e a sua data:',
   itens: ['Os seus doze meses, com os melhores para começar, decidir e descansar', 'O seu número de alma, que vem do nome', 'Como os seus três números trabalham juntos'],
   botao: 'Quero saber quando abrir',
-  link: 'https://ig.me/m/numero.alma',
+  link: 'https://ig.me/m/numero.alma?ref=calculadora--NUMERO', // NUMERO vira o ano pessoal (nunca a data)
   nota: 'Abre uma conversa no Instagram. Mande a palavra 2027.'
 };
 /* ====================================================================== */
@@ -187,6 +187,7 @@ function preenche(r, idade) {
   $('pede').innerHTML = A[2].map(x => `<li>${x}</li>`).join('');
   $('camN').textContent = r.caminho; $('camT').textContent = C[0]; $('camX').textContent = C[1];
   $('janN').textContent = r.janeiro; $('janT').textContent = M[0]; $('janX').textContent = M[1];
+  $('ofB').href = OFERTA.link.replace('NUMERO', r.ano);
   $('oferta').hidden = idade < 18; // venda só para adultos
 }
 $('ofT').textContent = OFERTA.titulo; $('ofX').textContent = OFERTA.texto; $('ofB').textContent = OFERTA.botao; $('ofB').href = OFERTA.link; $('ofN').textContent = OFERTA.nota;
