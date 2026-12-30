@@ -178,14 +178,35 @@ details { border-top:1px solid #e0b66040; padding:.9rem 0 } summary { cursor:poi
   <footer class="fim">
     <p><a href="https://www.instagram.com/numero.alma/" target="_blank" rel="noopener">@numero.alma</a> no Instagram. Dúvidas e devoluções pela DM.</p>
     <p style="margin-top:.6rem">Este aplicativo não substitui orientação médica, psicológica, jurídica ou financeira.</p>
+    <p style="margin-top:.6rem">Este site conta visitas e cliques, sem guardar o seu nome nem a sua data.</p>
   </footer>
 </main>
 <script>
+/* Contador: soma visitas e cliques, sem nome, sem data de nascimento, sem cookie.
+   Cada aparelho conta uma vez no total e uma vez por dia. Abrir o site com ?eu tira o aparelho da conta (?eu=0 devolve). */
+const conta = (() => {
+  const LUGAR = 'https://abacus.jasoncameron.dev/hit/na9p-w6t3kd/', real = location.hostname === 'numeroalma.github.io';
+  const le = k => { try { return localStorage.getItem(k) } catch (e) { return null } }, poe = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} };
+  const eu = new URLSearchParams(location.search).get('eu');
+  if (eu !== null) {
+    poe('na_eu', eu === '0' ? '0' : '1');
+    const p = document.createElement('p'); p.style.marginTop = '.6rem'; p.textContent = eu === '0' ? 'Este aparelho voltou a contar nas visitas.' : 'Este aparelho não conta mais nas visitas.';
+    document.querySelector('.fim').append(p);
+  }
+  const soma = k => fetch(LUGAR + k, { mode: 'no-cors', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => {});
+  return (passo, marca = passo) => { // marca igual nos dois botões: quem clica nos dois conta uma vez, pelo primeiro
+    if (!real || le('na_eu') === '1') return;
+    const h = new Date(), dia = h.getFullYear() + '-' + String(h.getMonth() + 1).padStart(2, '0') + '-' + String(h.getDate()).padStart(2, '0');
+    const antes = le('na_' + marca); if (antes === dia) return;
+    poe('na_' + marca, dia); if (!antes) soma(passo + '-total'); soma(passo + '-' + dia);
+  };
+})();
+conta('pagina');
 /* ============ MUDE AQUI SE O LINK DE PAGAMENTO MUDAR ============ */
 const COMPRA = { link: 'https://pay.cakto.com.br/5esctvr_1584762?utm_source=site&utm_content=ano_NUMERO', aviso: 'Pagamento pela Cakto, no Pix ou no cartão. Ela soma R$ 0,99 de taxa de serviço, e o total fica em R$ 10,98.' };
 /* ===================================================================== */
 const PORTAS = {"1": "Começo", "2": "Encontro", "3": "Expressão", "4": "Base", "5": "Mudança", "6": "Cuidado", "7": "Silêncio", "8": "Força", "9": "Despedida"}, TITULOS = {"1": "Recomeço", "2": "Parceria", "3": "Expressão", "4": "Base", "5": "Mudança", "6": "Cuidado", "7": "Silêncio", "8": "Colheita", "9": "Encerramento", "11": "Intuição", "22": "Sonho grande"}, n = new URLSearchParams(location.search).get('n');
-document.querySelectorAll('.compra-link').forEach(a => a.href = COMPRA.link.replace('NUMERO', TITULOS[n] ? n : 0));
+document.querySelectorAll('.compra-link').forEach(a => { a.href = COMPRA.link.replace('NUMERO', TITULOS[n] ? n : 0); a.addEventListener('click', () => conta('compra-pagina', 'compra')) });
 document.getElementById('comoCompra').textContent = COMPRA.aviso;
 if (TITULOS[n]) { const s = document.getElementById('sua'); const p = n > 9 ? [...n].reduce((a, b) => a + +b, 0) : n; s.textContent = `A sua primeira porta é a ${p}: ${PORTAS[p].toLowerCase()}`; s.hidden = false; document.querySelector('.botao.seg').hidden = true } // quem já calculou não precisa calcular de novo
 </script>
