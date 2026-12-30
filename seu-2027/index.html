@@ -62,7 +62,7 @@ li { padding:.7rem 0; border-top:1px solid #e0b66040 }
 .meses { display:grid; grid-template-columns:1fr 1fr; gap:.5rem }
 .meses li { border:1px solid #e0b66059; border-radius:.6rem; padding:.55rem .7rem; background:#150c28; line-height:1.3 }
 .meses span { display:block; font-size:.9rem; color:var(--lilas) } .meses b { font:1.15rem var(--serif); color:var(--luz) }
-.exemplo { display:block; padding:.9rem; text-align:center; color:var(--luz) }
+
 #barra { position:fixed; z-index:3; left:50%; transform:translateX(-50%); bottom:max(.75rem,env(safe-area-inset-bottom)); width:min(27.25rem,calc(100vw - 2.75rem)); margin:0; box-shadow:0 0 0 1.5rem #0b0716cc,0 0 2rem 2rem #0b0716 }
 .fim { margin-top:2.75rem; font-size:.875rem; color:var(--lilas) }
 .fim a { color:var(--luz) }
@@ -187,7 +187,7 @@ const COMPRA = { link: 'https://pay.cakto.com.br/5esctvr_1584762?utm_source=site
 const PORTAS = {"1": "Começo", "2": "Encontro", "3": "Expressão", "4": "Base", "5": "Mudança", "6": "Cuidado", "7": "Silêncio", "8": "Força", "9": "Despedida"}, TITULOS = {"1": "Recomeço", "2": "Parceria", "3": "Expressão", "4": "Base", "5": "Mudança", "6": "Cuidado", "7": "Silêncio", "8": "Colheita", "9": "Encerramento", "11": "Intuição", "22": "Sonho grande"}, n = new URLSearchParams(location.search).get('n');
 document.querySelectorAll('.compra-link').forEach(a => a.href = COMPRA.link.replace('NUMERO', TITULOS[n] ? n : 0));
 document.getElementById('comoCompra').textContent = COMPRA.aviso;
-if (TITULOS[n]) { const s = document.getElementById('sua'); const p = n > 9 ? [...n].reduce((a, b) => a + +b, 0) : n; s.textContent = `A sua primeira porta é a ${p}: ${PORTAS[p].toLowerCase()}`; s.hidden = false }
+if (TITULOS[n]) { const s = document.getElementById('sua'); const p = n > 9 ? [...n].reduce((a, b) => a + +b, 0) : n; s.textContent = `A sua primeira porta é a ${p}: ${PORTAS[p].toLowerCase()}`; s.hidden = false; document.querySelector('.botao.seg').hidden = true } // quem já calculou não precisa calcular de novo
 </script>
 </body>
 </html>
