@@ -164,7 +164,7 @@ const OFERTA = {
   entrega: 'Cada mês traz o que fazer, o que evitar e uma pergunta. E as suas 27 respostas viram o seu livro de 2027.',
   botao: 'Abrir a minha porta por R$ 9,99',
   link: 'https://pay.cakto.com.br/5esctvr_1584762?utm_source=calculadora&utm_content=ano_NUMERO', // NUMERO vira o ano pessoal (nunca a data)
-  nota: 'Pagamento único, no Pix ou no cartão. Com a taxa de R$ 0,99 da Cakto, o total é R$ 10,98. Você tem 7 dias para pedir o valor de volta. Para maiores de 18 anos.',
+  nota: 'Pagamento único, no Pix ou no cartão. Com a taxa de R$ 0,99 da Cakto, o total é R$ 10,98. Você tem 7 dias para pedir o valor de volta.',
   exemplo: 'Ver o aplicativo por dentro', linkExemplo: 'seu-2027/index.html?n=NUMERO',
   barra: 'Ver a minha primeira porta'
 };
@@ -207,15 +207,15 @@ $('form').onsubmit = async ev => {
   }
   $('erro').textContent = ''; document.activeElement.blur();
   const r = atual = calcula(d, m, a);
-  let idade = hoje.getFullYear() - a; if (hoje < new Date(hoje.getFullYear(), m - 1, d)) idade--;
+
   $('pecas').innerHTML = r.lista.map(x => `<span>${x}</span>`).join(''); $('soma').textContent = ''; meio(''); mostra('conta');
   let t = 0;
   for (const [i, el] of [...$('pecas').children].entries()) { await espera(190); el.classList.add('on'); t += r.lista[i]; $('soma').textContent = t; acende(t % 9 || 9) }
   for (const p of r.pAno.slice(1)) { await espera(650); $('soma').textContent = digitos(t).join(' + ') + ' = ' + p; t = p }
   await espera(800);
-  preenche(r, idade); mostra('resultado'); $('titulo').focus({ preventScroll: true });
+  preenche(r); mostra('resultado'); $('titulo').focus({ preventScroll: true });
 };
-function preenche(r, idade) {
+function preenche(r) {
   const A = T.ano[r.ano], C = T.caminho[r.caminho], M = T.mes[r.janeiro], K = T.cor[r.ano];
   document.documentElement.style.setProperty('--cor', K[1]);
   document.documentElement.style.setProperty('--fundo', r.ano === 9 ? 'linear-gradient(90deg,#f7f3eb 50%,#e0ac46 50%)' : K[1]);
@@ -228,7 +228,7 @@ function preenche(r, idade) {
   $('ofB').href = OFERTA.link.replace('NUMERO', r.ano); $('ofV').href = OFERTA.linkExemplo.replace('NUMERO', r.ano);
   { const p = passos(r.ano, false).at(-1); $('ofT').textContent = OFERTA.titulo.replace('PORTA', p + ': ' + PORTAS[p].toLowerCase()) }
   $('ofM').innerHTML = r.meses.slice(1).map((n, i) => `<li><span>${T.meses[i + 1]}</span><b>${T.mes[n][0]}</b></li>`).join('');
-  $('oferta').hidden = $('barra').hidden = idade < 18; // venda só para adultos
+  $('oferta').hidden = $('barra').hidden = false;
 }
 for (const [id, x] of Object.entries({ ofX: 'texto', ofE: 'entrega', ofB: 'botao', ofN: 'nota', ofV: 'exemplo', barra: 'barra' })) $(id).textContent = OFERTA[x];
 // a barra fixa leva até a oferta e some quando a oferta aparece
