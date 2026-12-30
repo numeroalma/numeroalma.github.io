@@ -151,12 +151,32 @@ dialog img { display:block; width:auto; max-width:100%; max-height:62vh; margin:
   <footer class="fim">
     <p>Feito por <a href="https://www.instagram.com/numero.alma/" target="_blank" rel="noopener">@numero.alma</a>, com apoio de inteligência artificial.</p>
     <p style="margin-top:.6rem">A numerologia é uma tradição simbólica, sem comprovação científica. Use para reflexão. Ela não prevê o futuro nem substitui orientação profissional.</p>
+    <p style="margin-top:.6rem">Este site conta visitas e cliques, sem guardar o seu nome nem a sua data.</p>
   </footer>
 </main>
 <button id="barra" hidden></button>
 <dialog id="caixa" aria-label="Imagem para o story"><img id="img" alt="Cartão com o seu número de 2027"><p class="nota">Segure o dedo na imagem para salvar.</p><button id="fecha" class="seg">Fechar</button></dialog>
 
 <script>
+/* Contador: soma visitas e cliques, sem nome, sem data de nascimento, sem cookie.
+   Cada aparelho conta uma vez no total e uma vez por dia. Abrir o site com ?eu tira o aparelho da conta (?eu=0 devolve). */
+const conta = (() => {
+  const LUGAR = 'https://abacus.jasoncameron.dev/hit/na9p-w6t3kd/', real = location.hostname === 'numeroalma.github.io';
+  const le = k => { try { return localStorage.getItem(k) } catch (e) { return null } }, poe = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} };
+  const eu = new URLSearchParams(location.search).get('eu');
+  if (eu !== null) {
+    poe('na_eu', eu === '0' ? '0' : '1');
+    const p = document.createElement('p'); p.style.marginTop = '.6rem'; p.textContent = eu === '0' ? 'Este aparelho voltou a contar nas visitas.' : 'Este aparelho não conta mais nas visitas.';
+    document.querySelector('.fim').append(p);
+  }
+  const soma = k => fetch(LUGAR + k, { mode: 'no-cors', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => {});
+  return (passo, marca = passo) => { // marca igual nos dois botões: quem clica nos dois conta uma vez, pelo primeiro
+    if (!real || le('na_eu') === '1') return;
+    const h = new Date(), dia = h.getFullYear() + '-' + String(h.getMonth() + 1).padStart(2, '0') + '-' + String(h.getDate()).padStart(2, '0');
+    const antes = le('na_' + marca); if (antes === dia) return;
+    poe('na_' + marca, dia); if (!antes) soma(passo + '-total'); soma(passo + '-' + dia);
+  };
+})();
 /* ============ MUDE AQUI SE A OFERTA MUDAR ============ */
 const OFERTA = {
   titulo: 'A sua primeira porta é a PORTA', // PORTA vira o número e o nome da porta da pessoa
@@ -198,6 +218,7 @@ T.meses.forEach((m, i) => $('mes').add(new Option(m, i + 1)));
 
 function mostra(qual) { for (const x of ['inicio', 'conta', 'resultado']) $(x).hidden = x !== qual; scrollTo(0, 0) }
 let atual;
+conta('calculadora'); $('ofB').addEventListener('click', () => conta('compra-calculadora', 'compra'));
 $('form').onsubmit = async ev => {
   ev.preventDefault();
   const d = +$('dia').value, m = +$('mes').value, a = +$('ano').value, hoje = new Date(), dt = new Date(a, m - 1, d);
@@ -214,7 +235,7 @@ $('form').onsubmit = async ev => {
   for (const [i, el] of [...$('pecas').children].entries()) { await espera(190); el.classList.add('on'); t += r.lista[i]; $('soma').textContent = t; acende(t % 9 || 9) }
   for (const p of r.pAno.slice(1)) { await espera(650); $('soma').textContent = digitos(t).join(' + ') + ' = ' + p; t = p }
   await espera(800);
-  preenche(r); mostra('resultado'); $('titulo').focus({ preventScroll: true });
+  preenche(r); mostra('resultado'); conta('resultado'); $('titulo').focus({ preventScroll: true });
 };
 function preenche(r) {
   const A = T.ano[r.ano], C = T.caminho[r.caminho], M = T.mes[r.janeiro], K = T.cor[r.ano];
