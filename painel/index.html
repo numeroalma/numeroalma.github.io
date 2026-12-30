@@ -1,0 +1,20 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cliques do funil | Número Alma</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0b0716;color:#f1e9d8;font:17px/1.45 "Segoe UI",system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:2rem 1.25rem}
+h1{font:400 2rem/1.2 "Palatino Linotype",serif;color:#ffe6a8;margin:0}p{margin:.4rem 0;color:#c9bfe0}
+table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-variant-numeric:tabular-nums}th,td{padding:.75rem .4rem;border-bottom:1px solid #e0b66033;text-align:right}th:first-child,td:first-child{text-align:left}th{font-weight:400;color:#c9bfe0;font-size:.95rem}
+td:first-child small{display:block;color:#c9bfe0}.alvo td{color:#ffe6a8;font-weight:600;font-size:1.15rem}.sub td:first-child{padding-left:1.4rem}.rola{overflow-x:auto}
+button{font:600 1rem 'Segoe UI',system-ui;padding:.75rem 1.2rem;border:0;border-radius:.7rem;background:#e0b660;color:#231405;cursor:pointer}h2{font:400 1.35rem "Palatino Linotype",serif;color:#ffe6a8;margin:2rem 0 0}
+@media(max-width:520px){main{padding:1.4rem 1rem}th,td{padding:.7rem .25rem}th{font-size:.85rem}body{font-size:16px}.sub td:first-child{padding-left:.8rem}}</style></head><body><main><h1>Cliques do funil</h1><p id="aviso" role="status">Buscando os números...</p>
+<div class="rola"><table><thead><tr><th>Passo</th><th>Hoje</th><th>Ontem</th><th>Total</th><th>Passou</th></tr></thead><tbody id="t"></tbody></table></div>
+<button id="b">Atualizar</button><h2>Cliques em comprar, por dia</h2><div class="rola"><table><tbody id="d"></tbody></table></div>
+<p>Cada número é um aparelho, contado uma vez por dia. "Passou" compara o total com o passo anterior. O clique leva ao pagamento; se a pessoa pagou, quem mostra é a Cakto.</p></main><script>
+const L='https://abacus.jasoncameron.dev/get/na9p-w6t3kd/',$=i=>document.getElementById(i),z=ms=>new Promise(r=>setTimeout(r,ms));
+const P=[['calculadora','Abriram a calculadora',''],['resultado','Viram o resultado','calculadora'],['pagina','Abriram a página do aplicativo',''],['compra','Clicaram em comprar',''],['compra-calculadora','direto da calculadora','resultado'],['compra-pagina','pela página do aplicativo','pagina']];
+const dia=n=>{const h=new Date();h.setDate(h.getDate()-n);return h.getFullYear()+'-'+String(h.getMonth()+1).padStart(2,'0')+'-'+String(h.getDate()).padStart(2,'0')};
+async function pega(k,n=0){await z(250);const r=await fetch(L+k,{cache:'no-store',referrerPolicy:'no-referrer'});if(r.status===404)return 0;if(r.status===429&&n<4){await z(4000);return pega(k,n+1)}if(!r.ok)throw Error(r.status);return (await r.json()).value}
+async function ver(){$('b').disabled=true;$('aviso').textContent='Buscando os números...';try{const v={};for(const [k] of P)if(k!=='compra')v[k]=[await pega(k+'-'+dia(0)),await pega(k+'-'+dia(1)),await pega(k+'-total')];
+v.compra=v['compra-calculadora'].map((x,i)=>x+v['compra-pagina'][i]);$('t').innerHTML=P.map(([k,n,a])=>`<tr class="${k==='compra'?'alvo':k.startsWith('compra-')?'sub':''}"><td>${n}</td>${v[k].map(x=>`<td>${x}</td>`).join('')}<td>${a&&v[a][2]?Math.round(v[k][2]/v[a][2]*100)+'%':''}</td></tr>`).join('');
+let h=`<tr><td>Hoje</td><td>${v.compra[0]}</td></tr><tr><td>Ontem</td><td>${v.compra[1]}</td></tr>`;for(let i=2;i<7;i++)h+=`<tr><td>${dia(i).split('-').reverse().slice(0,2).join('/')}</td><td>${await pega('compra-calculadora-'+dia(i))+await pega('compra-pagina-'+dia(i))}</td></tr>`;$('d').innerHTML=h;
+$('aviso').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.'}catch(e){$('aviso').textContent='Não consegui buscar agora. Espere um minuto e toque em Atualizar.'}$('b').disabled=false}
+$('b').onclick=ver;ver();
+</script></body></html>
