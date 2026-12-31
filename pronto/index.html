@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Compra confirmada | Número Alma</title>
+<meta name="theme-color" content="#0b0716">
+<link rel="icon" href="../app/icone.png">
+<style>
+
+:root { --noite:#0b0716; --violeta:#2a1a4a; --marfim:#f1e9d8; --lilas:#cfc3dc; --ouro:#e0b660; --luz:#ffe6a8; --cor:#e0b660;
+  --serif:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif }
+* { box-sizing:border-box; margin:0 }
+[hidden] { display:none !important }
+html { background:var(--noite); -webkit-text-size-adjust:100% }
+body { min-height:100vh; color:var(--marfim); font:17px/1.55 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  background:radial-gradient(90% 60vh at 50% 14rem,var(--violeta),transparent) no-repeat,var(--noite) }
+main { max-width:30rem; margin:0 auto; padding:max(1.5rem,env(safe-area-inset-top)) 1.375rem 3rem }
+h1,h2,h3 { font-family:var(--serif); font-weight:400; color:var(--luz); text-wrap:balance; line-height:1.15 }
+h1 { font-size:clamp(2rem,9.2vw,2.6rem) }
+h2 { font-size:1.75rem }
+h3 { font-size:1.35rem }
+.marca { font:.85rem var(--serif); letter-spacing:.16em; color:var(--ouro); text-align:center }
+.anel { display:block; width:min(17rem,74vw); margin:1rem auto 1.25rem; overflow:visible }
+.anel text { font-family:var(--serif); fill:var(--lilas); font-size:17px; text-anchor:middle; dominant-baseline:central; transition:fill .2s }
+.anel .no { fill:var(--ouro); transition:r .2s,fill .2s }
+.anel .aceso .no { fill:#fff; r:9px; filter:drop-shadow(0 0 7px var(--cor)) drop-shadow(0 0 16px var(--cor)) }
+.anel .aceso text { fill:#fff }
+.anel #meio { font-variant-numeric:lining-nums; font-size:92px; fill:var(--luz) }
+.anel #meio.dois { font-size:74px }
+.abre { text-align:center }
+.abre p { margin-top:.75rem; color:var(--lilas) }
+form { margin-top:1.5rem }
+.campos { display:grid; grid-template-columns:1fr 1.55fr 1.2fr; gap:.625rem }
+label { display:block; font-size:.9rem; color:var(--lilas); margin-bottom:.3rem }
+select,input { width:100%; height:3.25rem; font:inherit; color:var(--marfim); background:#1a1130; border:1px solid #7b6796; border-radius:.75rem; padding:0 .7rem; appearance:none; -webkit-appearance:none }
+select { background-image:linear-gradient(45deg,transparent 50%,var(--ouro) 50%),linear-gradient(-45deg,transparent 50%,var(--ouro) 50%); background-size:6px 6px; background-position:calc(100% - 15px) 55%,calc(100% - 9px) 55%; background-repeat:no-repeat }
+input::placeholder { color:#a99bbd }
+button,.botao { display:flex; align-items:center; justify-content:center; width:100%; min-height:3.375rem; padding:.7rem 1rem; font-family:inherit; font-size:1.1rem; font-weight:600; line-height:1.25; text-align:center; text-decoration:none; border-radius:.75rem; border:0; cursor:pointer; color:#231405; background:linear-gradient(#ffe6a8,#dca94e); margin-top:.875rem }
+.seg { background:none; color:var(--luz); border:1px solid var(--ouro) }
+:focus-visible { outline:3px solid #fff; outline-offset:3px }
+.erro { color:#ffb4a8; margin-top:.625rem; min-height:1.5rem }
+.nota { font-size:.9rem; color:var(--lilas); text-align:center; margin-top:.75rem }
+#conta { text-align:center; min-height:13rem }
+.pecas { display:flex; justify-content:center; gap:.3rem; margin:1rem 0 }
+.pecas span { width:2.1rem; height:2.7rem; display:grid; place-items:center; font:1.45rem var(--serif); color:var(--luz); background:#1a1130; border:1px solid var(--ouro); border-radius:.4rem; opacity:.35; transition:opacity .15s,transform .15s }
+.pecas span.on { opacity:1; transform:translateY(-4px) }
+#soma { font:1.7rem var(--serif); color:var(--luz); min-height:2.6rem }
+#resultado > section { margin-top:2.75rem }
+.topo { text-align:center }
+.topo p { text-align:left; margin-top:1rem }
+.sub { color:var(--ouro); font-size:1rem }
+ul { list-style:none; padding:0; margin-top:.9rem }
+li { padding:.7rem 0; border-top:1px solid #e0b66040 }
+.cor { display:grid; grid-template-columns:4.5rem 1fr; gap:1.1rem; align-items:center }
+.bola { width:4.5rem; height:4.5rem; border-radius:50%; border:2px solid var(--luz); background:var(--fundo) }
+.par { display:grid; grid-template-columns:3.6rem 1fr; gap:1rem; align-items:start }
+.par b { font:3.4rem/1 var(--serif); color:var(--luz); text-align:center }
+.par p, .cor p { margin-top:.3rem }
+.oferta { margin-inline:-1.375rem; padding:2.5rem 1.375rem 1.75rem; border-top:1px solid #e0b66040; background:var(--noite) }
+.tela { display:block; width:min(15.5rem,70%); height:auto; margin:1.5rem auto; border:1px solid #e0b66080; border-radius:1.6rem }
+.meses { display:grid; grid-template-columns:1fr 1fr; gap:.5rem }
+.meses li { border:1px solid #e0b66059; border-radius:.6rem; padding:.55rem .7rem; background:#150c28; line-height:1.3 }
+.meses span { display:block; font-size:.9rem; color:var(--lilas) } .meses b { font:1.15rem var(--serif); color:var(--luz) }
+
+#barra { position:fixed; z-index:3; left:50%; transform:translateX(-50%); bottom:max(.75rem,env(safe-area-inset-bottom)); width:min(27.25rem,calc(100vw - 2.75rem)); margin:0; box-shadow:0 0 0 1.5rem #0b0716cc,0 0 2rem 2rem #0b0716 }
+.fim { margin-top:2.75rem; font-size:.875rem; color:var(--lilas) }
+.fim a { color:var(--luz) }
+dialog { margin:auto; border:0; border-radius:1rem; background:#1a1130; color:var(--marfim); padding:1rem; width:min(22rem,92vw); max-height:94vh }
+dialog::backdrop { background:#000c }
+dialog img { display:block; width:auto; max-width:100%; max-height:62vh; margin:0 auto; border-radius:.5rem }
+.surge { animation:surge .5s ease-out both }
+#filme { position:fixed; inset:0; z-index:5; overflow:hidden; background:radial-gradient(90% 60% at 50% 40%,var(--violeta),transparent),var(--noite); cursor:pointer; user-select:none; -webkit-user-select:none }
+.cena { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.25rem; padding:4.5rem 1.75rem max(2rem,env(safe-area-inset-bottom)); text-align:center; opacity:0; visibility:hidden; transition:opacity .9s,visibility 0s .9s }
+.cena.on { opacity:1; visibility:visible; transition:opacity .9s }
+.cena i { display:block; flex:0 1 32rem; min-height:0; width:min(100%,24rem); background:center/contain no-repeat; -webkit-mask:radial-gradient(closest-side,#000 78%,transparent); mask:radial-gradient(closest-side,#000 78%,transparent) }
+.cena.on i { animation:chega 9s ease-out both }
+.cena h2 { font-size:clamp(1.75rem,8vw,2.4rem); max-width:22rem; min-height:3.45em }
+.cena.on h2 { animation:surge 1s .35s ease-out both }
+.cena .botao { max-width:24rem; margin:0 }
+.cena.on .botao { animation:surge .8s 1s ease-out both }
+.vaga { height:3.375rem; flex:none }
+.barras { position:absolute; z-index:1; top:max(.9rem,env(safe-area-inset-top)); left:1.375rem; right:1.375rem; display:flex; gap:.4rem }
+.barras span { flex:1; height:3px; border-radius:3px; background:#f1e9d840 } .barras .on { background:var(--ouro) }
+#pula { position:absolute; z-index:1; top:max(1.4rem,env(safe-area-inset-top)); right:.6rem; width:auto; min-height:2.75rem; margin:0; padding:0 .8rem; background:none; color:var(--marfim); font-size:1rem; font-weight:400 }
+@keyframes chega { from { transform:scale(.97) } to { transform:scale(1.08) } }
+@keyframes surge { from { opacity:0; transform:translateY(12px) } }
+@media (prefers-reduced-motion:reduce) { .surge,.cena * { animation:none !important } * { transition:none !important } }
+h2 { margin-bottom:.6rem } .centro { text-align:center } .bloco { margin-top:2.5rem } .bloco p + p { margin-top:.6rem }
+.passo { margin-top:1rem; padding:1.1rem 1.15rem; border:1px solid #e0b66059; border-radius:1rem; background:#150c28 } .passo.ok { border-color:var(--ouro); background:#1d1236 }
+.passo h3 { margin-bottom:.4rem } .rot { display:flex; justify-content:space-between; gap:1rem; color:var(--ouro); font-size:.95rem; margin-bottom:.35rem }
+textarea { width:100%; font:inherit; color:var(--marfim); background:#0f0820; border:1px solid #7b6796; border-radius:.75rem; padding:.7rem; resize:vertical }
+.perg { font:italic 1.25rem/1.4 var(--serif); color:var(--luz); text-wrap:balance } .mini { font-size:.9rem; color:var(--lilas) }
+.tit { font:600 1rem/1.4 'Segoe UI',system-ui,sans-serif; color:var(--ouro); margin:1.1rem 0 .2rem }
+.num { display:grid; grid-template-columns:4rem 1fr; gap:.9rem; align-items:start; padding:1.1rem 0; border-top:1px solid #e0b66040 }
+.num > b { font:3rem/1 var(--serif); font-variant-numeric:lining-nums; color:var(--luz); text-align:center; font-weight:400 }
+button:disabled { opacity:.35; cursor:default }
+@media (prefers-reduced-motion:no-preference) { html { scroll-behavior:auto } }
+.pago { padding:.8rem 1rem; border:1px solid var(--ouro); border-radius:.9rem; background:#1d1236; text-align:center; font-size:1rem }
+.pago a { color:var(--luz) }
+.tela-real { display:block; width:min(17rem,76%); height:auto; margin:1.6rem auto; border:4px solid var(--ouro); border-radius:1.8rem; box-shadow:0 1.2rem 3rem #000a,0 0 3rem #e0b66040 }
+.preco { margin-top:2rem; text-align:center; font-size:1.1rem } .preco b { display:block; font:3.4rem/1.1 var(--serif); font-variant-numeric:lining-nums; color:var(--luz) }
+.nao { background:none; border:0; color:var(--marfim); font-weight:400; text-decoration:underline; box-shadow:none }
+</style>
+</head>
+<body>
+<main>
+  <p class="marca">NÚMERO ALMA</p><header class="abre" style="margin-top:3rem"><h1>Tudo certo com a sua compra</h1>
+  <p>O link do seu aplicativo vai para o e-mail que você colocou no pagamento. Se não achar, olhe no spam e em Promoções.</p>
+  <p id="levou" hidden>O que você acrescentou agora chega em outro e-mail, com o próprio link.</p></header>
+  <a class="botao" data-app hidden href="#">Abrir o meu aplicativo</a>
+  <p class="nota">Dica: abra o link do e-mail no Safari ou no Chrome e ponha na tela de início. Assim o que você escrever fica guardado no mesmo lugar.</p>
+  <p class="nota">Não chegou em 10 minutos? Escreva para @numero.alma no Instagram.</p>
+</main>
+<script>
+// o link do aplicativo da compradora chega aqui depois do # e fica só nesta aba: nunca está escrito nesta página
+const c = (location.hash.match(/^#([a-z0-9]{8,})(?![a-z0-9])/) || [])[1];
+let cod = c; try { if (c) sessionStorage.setItem('na_app', c); else cod = sessionStorage.getItem('na_app') } catch (e) { }
+document.querySelectorAll('[data-app]').forEach(a => { if (cod) { a.href = '../app/#' + cod; a.hidden = false } });
+const q = new URLSearchParams(location.search).get('levou'), extra = document.getElementById('levou');
+if (extra && q) extra.hidden = false;
+</script>
+</body>
+</html>
