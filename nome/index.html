@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>O Número do Seu Nome | Número Alma</title>
+<meta name="theme-color" content="#0b0716">
+<link rel="apple-touch-icon" href="../app/icone.png"><link rel="icon" href="../app/icone.png">
+<style>
+
+:root { --noite:#0b0716; --violeta:#2a1a4a; --marfim:#f1e9d8; --lilas:#cfc3dc; --ouro:#e0b660; --luz:#ffe6a8; --cor:#e0b660;
+  --serif:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif }
+* { box-sizing:border-box; margin:0 }
+[hidden] { display:none !important }
+html { background:var(--noite); -webkit-text-size-adjust:100% }
+body { min-height:100vh; color:var(--marfim); font:17px/1.55 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  background:radial-gradient(90% 60vh at 50% 14rem,var(--violeta),transparent) no-repeat,var(--noite) }
+main { max-width:30rem; margin:0 auto; padding:max(1.5rem,env(safe-area-inset-top)) 1.375rem 3rem }
+h1,h2,h3 { font-family:var(--serif); font-weight:400; color:var(--luz); text-wrap:balance; line-height:1.15 }
+h1 { font-size:clamp(2rem,9.2vw,2.6rem) }
+h2 { font-size:1.75rem }
+h3 { font-size:1.35rem }
+.marca { font:.85rem var(--serif); letter-spacing:.16em; color:var(--ouro); text-align:center }
+.anel { display:block; width:min(17rem,74vw); margin:1rem auto 1.25rem; overflow:visible }
+.anel text { font-family:var(--serif); fill:var(--lilas); font-size:17px; text-anchor:middle; dominant-baseline:central; transition:fill .2s }
+.anel .no { fill:var(--ouro); transition:r .2s,fill .2s }
+.anel .aceso .no { fill:#fff; r:9px; filter:drop-shadow(0 0 7px var(--cor)) drop-shadow(0 0 16px var(--cor)) }
+.anel .aceso text { fill:#fff }
+.anel #meio { font-variant-numeric:lining-nums; font-size:92px; fill:var(--luz) }
+.anel #meio.dois { font-size:74px }
+.abre { text-align:center }
+.abre p { margin-top:.75rem; color:var(--lilas) }
+form { margin-top:1.5rem }
+.campos { display:grid; grid-template-columns:1fr 1.55fr 1.2fr; gap:.625rem }
+label { display:block; font-size:.9rem; color:var(--lilas); margin-bottom:.3rem }
+select,input { width:100%; height:3.25rem; font:inherit; color:var(--marfim); background:#1a1130; border:1px solid #7b6796; border-radius:.75rem; padding:0 .7rem; appearance:none; -webkit-appearance:none }
+select { background-image:linear-gradient(45deg,transparent 50%,var(--ouro) 50%),linear-gradient(-45deg,transparent 50%,var(--ouro) 50%); background-size:6px 6px; background-position:calc(100% - 15px) 55%,calc(100% - 9px) 55%; background-repeat:no-repeat }
+input::placeholder { color:#a99bbd }
+button,.botao { display:flex; align-items:center; justify-content:center; width:100%; min-height:3.375rem; padding:.7rem 1rem; font-family:inherit; font-size:1.1rem; font-weight:600; line-height:1.25; text-align:center; text-decoration:none; border-radius:.75rem; border:0; cursor:pointer; color:#231405; background:linear-gradient(#ffe6a8,#dca94e); margin-top:.875rem }
+.seg { background:none; color:var(--luz); border:1px solid var(--ouro) }
+:focus-visible { outline:3px solid #fff; outline-offset:3px }
+.erro { color:#ffb4a8; margin-top:.625rem; min-height:1.5rem }
+.nota { font-size:.9rem; color:var(--lilas); text-align:center; margin-top:.75rem }
+#conta { text-align:center; min-height:13rem }
+.pecas { display:flex; justify-content:center; gap:.3rem; margin:1rem 0 }
+.pecas span { width:2.1rem; height:2.7rem; display:grid; place-items:center; font:1.45rem var(--serif); color:var(--luz); background:#1a1130; border:1px solid var(--ouro); border-radius:.4rem; opacity:.35; transition:opacity .15s,transform .15s }
+.pecas span.on { opacity:1; transform:translateY(-4px) }
+#soma { font:1.7rem var(--serif); color:var(--luz); min-height:2.6rem }
+#resultado > section { margin-top:2.75rem }
+.topo { text-align:center }
+.topo p { text-align:left; margin-top:1rem }
+.sub { color:var(--ouro); font-size:1rem }
+ul { list-style:none; padding:0; margin-top:.9rem }
+li { padding:.7rem 0; border-top:1px solid #e0b66040 }
+.cor { display:grid; grid-template-columns:4.5rem 1fr; gap:1.1rem; align-items:center }
+.bola { width:4.5rem; height:4.5rem; border-radius:50%; border:2px solid var(--luz); background:var(--fundo) }
+.par { display:grid; grid-template-columns:3.6rem 1fr; gap:1rem; align-items:start }
+.par b { font:3.4rem/1 var(--serif); color:var(--luz); text-align:center }
+.par p, .cor p { margin-top:.3rem }
+.oferta { margin-inline:-1.375rem; padding:2.5rem 1.375rem 1.75rem; border-top:1px solid #e0b66040; background:var(--noite) }
+.tela { display:block; width:min(15.5rem,70%); height:auto; margin:1.5rem auto; border:1px solid #e0b66080; border-radius:1.6rem }
+.meses { display:grid; grid-template-columns:1fr 1fr; gap:.5rem }
+.meses li { border:1px solid #e0b66059; border-radius:.6rem; padding:.55rem .7rem; background:#150c28; line-height:1.3 }
+.meses span { display:block; font-size:.9rem; color:var(--lilas) } .meses b { font:1.15rem var(--serif); color:var(--luz) }
+
+#barra { position:fixed; z-index:3; left:50%; transform:translateX(-50%); bottom:max(.75rem,env(safe-area-inset-bottom)); width:min(27.25rem,calc(100vw - 2.75rem)); margin:0; box-shadow:0 0 0 1.5rem #0b0716cc,0 0 2rem 2rem #0b0716 }
+.fim { margin-top:2.75rem; font-size:.875rem; color:var(--lilas) }
+.fim a { color:var(--luz) }
+dialog { margin:auto; border:0; border-radius:1rem; background:#1a1130; color:var(--marfim); padding:1rem; width:min(22rem,92vw); max-height:94vh }
+dialog::backdrop { background:#000c }
+dialog img { display:block; width:auto; max-width:100%; max-height:62vh; margin:0 auto; border-radius:.5rem }
+.surge { animation:surge .5s ease-out both }
+#filme { position:fixed; inset:0; z-index:5; overflow:hidden; background:radial-gradient(90% 60% at 50% 40%,var(--violeta),transparent),var(--noite); cursor:pointer; user-select:none; -webkit-user-select:none }
+.cena { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.25rem; padding:4.5rem 1.75rem max(2rem,env(safe-area-inset-bottom)); text-align:center; opacity:0; visibility:hidden; transition:opacity .9s,visibility 0s .9s }
+.cena.on { opacity:1; visibility:visible; transition:opacity .9s }
+.cena i { display:block; flex:0 1 32rem; min-height:0; width:min(100%,24rem); background:center/contain no-repeat; -webkit-mask:radial-gradient(closest-side,#000 78%,transparent); mask:radial-gradient(closest-side,#000 78%,transparent) }
+.cena.on i { animation:chega 9s ease-out both }
+.cena h2 { font-size:clamp(1.75rem,8vw,2.4rem); max-width:22rem; min-height:3.45em }
+.cena.on h2 { animation:surge 1s .35s ease-out both }
+.cena .botao { max-width:24rem; margin:0 }
+.cena.on .botao { animation:surge .8s 1s ease-out both }
+.vaga { height:3.375rem; flex:none }
+.barras { position:absolute; z-index:1; top:max(.9rem,env(safe-area-inset-top)); left:1.375rem; right:1.375rem; display:flex; gap:.4rem }
+.barras span { flex:1; height:3px; border-radius:3px; background:#f1e9d840 } .barras .on { background:var(--ouro) }
+#pula { position:absolute; z-index:1; top:max(1.4rem,env(safe-area-inset-top)); right:.6rem; width:auto; min-height:2.75rem; margin:0; padding:0 .8rem; background:none; color:var(--marfim); font-size:1rem; font-weight:400 }
+@keyframes chega { from { transform:scale(.97) } to { transform:scale(1.08) } }
+@keyframes surge { from { opacity:0; transform:translateY(12px) } }
+@media (prefers-reduced-motion:reduce) { .surge,.cena * { animation:none !important } * { transition:none !important } }
+h2 { margin-bottom:.6rem } .centro { text-align:center } .bloco { margin-top:2.5rem } .bloco p + p { margin-top:.6rem }
+.passo { margin-top:1rem; padding:1.1rem 1.15rem; border:1px solid #e0b66059; border-radius:1rem; background:#150c28 } .passo.ok { border-color:var(--ouro); background:#1d1236 }
+.passo h3 { margin-bottom:.4rem } .rot { display:flex; justify-content:space-between; gap:1rem; color:var(--ouro); font-size:.95rem; margin-bottom:.35rem }
+textarea { width:100%; font:inherit; color:var(--marfim); background:#0f0820; border:1px solid #7b6796; border-radius:.75rem; padding:.7rem; resize:vertical }
+.perg { font:italic 1.25rem/1.4 var(--serif); color:var(--luz); text-wrap:balance } .mini { font-size:.9rem; color:var(--lilas) }
+.tit { font:600 1rem/1.4 'Segoe UI',system-ui,sans-serif; color:var(--ouro); margin:1.1rem 0 .2rem }
+.num { display:grid; grid-template-columns:4rem 1fr; gap:.9rem; align-items:start; padding:1.1rem 0; border-top:1px solid #e0b66040 }
+.num > b { font:3rem/1 var(--serif); font-variant-numeric:lining-nums; color:var(--luz); text-align:center; font-weight:400 }
+button:disabled { opacity:.35; cursor:default }
+@media (prefers-reduced-motion:no-preference) { html { scroll-behavior:auto } }
+.letras { display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem; margin:1.2rem 0 }
+.letras span { width:2.1rem; padding:.25rem 0; text-align:center; border:1px solid #e0b66059; border-radius:.5rem; background:#150c28; font:1.15rem/1.2 var(--serif); color:var(--luz) }
+.letras span small { display:block; font-size:.85rem; color:var(--lilas) } .letras .vao { width:100%; height:0; border:0; padding:0 }
+.fase { opacity:.75 } .fase.agora { opacity:1; border-color:var(--ouro); background:#1d1236 }
+.grande { font:6rem/1 var(--serif); font-variant-numeric:lining-nums; color:var(--luz); text-align:center; text-shadow:0 0 2rem #e0b66080 }
+</style>
+</head>
+<body>
+<main id="tela"></main>
+<script>
+const COFRE = {"sal":"tcpzJplBArvaLMFyWJx1wQ==","iv":"U+KKqpYLk/tEgJza","dados":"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"}, MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"], COMPLETO = false, CHAVE = 'numeroalma_nome';
+const limpa = n => n.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Z ]/g, '').replace(/\s+/g, ' ').trim();
+const valor = c => (c.charCodeAt(0) - 65) % 9 + 1;
+function separa(nome) { // o Y só é vogal quando não tem vogal ao lado, a mesma regra do aplicativo
+  const l = [...limpa(nome)], v = [], c = [];
+  l.forEach((x, i) => { if (x === ' ') return; ('AEIOU'.includes(x) || x === 'Y' && !/[AEIOU]/.test((l[i - 1] || '') + (l[i + 1] || '')) ? v : c).push(x) });
+  return { todas: l.filter(x => x !== ' ').map(valor), cons: c.map(valor) };
+}
+function fases(d, m, a) {
+  const D = um(d), M = um(m), A = um(a), cam = um(D + M + A), f1 = 36 - cam, n1 = um(M + D), n2 = um(D + A);
+  return [[n1, 0, f1], [n2, f1 + 1, f1 + 9], [um(n1 + n2), f1 + 10, f1 + 18], [um(M + A), f1 + 19, 0]];
+}
+const idade = (d, m, a) => { const h = new Date(); return h.getFullYear() - a - (h < new Date(h.getFullYear(), m - 1, d) ? 1 : 0) };
+function inicia() {
+  if (!S.nome && doApp.nome) Object.assign(S, { nome: doApp.nome, d: doApp.d, m: doApp.m, a: doApp.a });
+  S.nome && S.pronto ? resultado() : entrada();
+}
+function entrada() {
+  tela.innerHTML = `<p class="marca">NÚMERO ALMA</p><div class="abre" style="margin-top:2rem"><h1>${document.title.split(' | ')[0]}</h1><p>O ano muda. O seu nome vai com você.</p></div>
+  <form id="form" novalidate><label for="nome">Nome completo, como na certidão</label><input id="nome" autocomplete="name" value="${esc(S.nome || '')}">
+  <label for="usado" style="margin-top:.8rem;display:block">Como chamam você no dia a dia</label><input id="usado" maxlength="40" placeholder="Apelido, primeiro nome ou nome de casada" value="${esc(S.usado || '')}">
+  ${COMPLETO ? `<div style="margin-top:.8rem">${campos(S.d, S.m, S.a, true)}</div>` : ''}<p class="erro" id="erro" role="alert"></p><button>Ver o meu nome</button><p class="nota">Os dados ficam só neste aparelho.</p></form>`;
+  $('#form').onsubmit = ev => {
+    ev.preventDefault(); const nome = $('#nome').value.trim().replace(/\s+/g, ' '), usado = $('#usado').value.trim().replace(/\s+/g, ' '), erro = t => { $('#erro').textContent = t };
+    if (limpa(nome).split(' ').length < 2 || !separa(nome).cons.length) return erro('Escreva o nome completo, com sobrenome.');
+    if (usado && !separa(usado).todas.length) return erro('Escreva o nome do dia a dia com letras.');
+    if (COMPLETO) { const r = lerData(true); if (typeof r === 'string') return erro(r); [S.d, S.m, S.a] = r }
+    S.nome = nome; S.usado = usado || nome.split(' ')[0]; S.pronto = 1; guarda(CHAVE, S); resultado(); scrollTo(0, 0);
+  };
+}
+function resultado() {
+  const p = separa(S.nome), jeito = passos(soma(p.todas)), J = T.jeito[jeito], u = um(soma(separa(S.usado).todas)), igual = u === um(jeito);
+  const conta = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => p.todas.filter(x => x === n).length), max = Math.max(...conta), mais = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(n => conta[n - 1] === max), falta = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(n => !conta[n - 1]);
+  const num = (n, r, t, x) => `<div class="num"><b>${n}</b><div><p class="sub">${r}</p><h3>${t}</h3>${x}</div></div>`;
+  let extra = '';
+  if (COMPLETO) {
+    const im = passos(soma(p.cons)), I = T.impressao[im], id = idade(S.d, S.m, S.a);
+    extra = `<section class="bloco"><h2>O que percebem primeiro</h2><p class="mini">Soma das consoantes: ${soma(p.cons)}</p>${num(im, 'Primeira impressão', I[0], `<p>${I[1]}</p><h4 class="tit">O que costuma ficar escondido</h4><p>${I[2]}</p>`)}
+    ${um(im) === um(jeito) ? '<p>A primeira impressão e o seu jeito têm o mesmo número. Quem conhece você hoje tende a ver o que os seus amigos já sabem.</p>' : `<p>Por fora, ${I[0].toLowerCase()}. No dia a dia, ${J[0].toLowerCase()}. Quem convive com você costuma descobrir a segunda parte com o tempo.</p>`}</section>
+    <section class="bloco"><h2>O que aparece mais no seu nome</h2>${mais.map(n => `<div class="num"><b>${n}</b><div><p class="sub">${max} ${max > 1 ? 'letras' : 'letra'}</p><p>${T.maior[n]}</p></div></div>`).join('')}</section>
+    <section class="bloco"><h2>Os números que faltam</h2>${falta.length ? `<p>Nenhuma letra do seu nome vale ${falta.join(', ').replace(/, (\d)$/, ' ou $1')}. A tradição lê isso como treino: algo que você aprende praticando.</p>${falta.map(n => num(n, 'Para praticar', T.falta[n][0], `<p>${T.falta[n][1]}</p><h4 class="tit">Um treino</h4><p>${T.falta[n][2]}</p>`)).join('')}` : '<p>O seu nome tem letras dos nove números. Isso é pouco comum. O seu treino é escolher: quem tem um pouco de tudo costuma se espalhar.</p>'}</section>
+    <section class="bloco"><h2>As fases da sua vida</h2><p>Quatro fases, calculadas pela data. A mudança acontece aos poucos, em volta da idade indicada.</p>${fases(S.d, S.m, S.a).map(([n, de, ate]) => { const F = T.fase[n], ag = id >= de && (!ate || id <= ate); return `<div class="passo fase ${ag ? 'agora' : ''}"><p class="rot"><span>${!ate ? `Dos ${de} em diante` : de ? `Dos ${de} aos ${ate}` : `Até os ${ate}`}</span><span>${ag ? 'Você está aqui' : ''}</span></p><h3>${n}. ${F[0]}</h3><p>${F[1]}</p><p class="perg" style="margin-top:.6rem">${F[2]}</p></div>` }).join('')}</section>`;
+  }
+  tela.innerHTML = `<p class="marca">NÚMERO ALMA</p><h1 class="centro" style="margin-top:1rem">${esc(S.nome)}</h1>
+  <div class="letras" aria-hidden="true">${[...limpa(S.nome)].map(c => c === ' ' ? '<span class="vao"></span>' : `<span>${c}<small>${valor(c)}</small></span>`).join('')}</div>
+  <p class="grande">${jeito}</p><p class="nota">As suas letras somam ${soma(p.todas)}. ${jeito === soma(p.todas) ? '' : `Reduzindo, dá ${jeito}.`}</p>
+  <section class="bloco"><h2>O seu jeito de fazer: ${J[0].toLowerCase()}</h2><p>${J[1]}</p><h4 class="tit">A sua força</h4><p>${J[2]}</p><h4 class="tit">Quando passa do ponto</h4><p>${J[3]}</p><h4 class="tit">Para usar melhor</h4><p>${J[4]}</p></section>${extra}
+  <section class="bloco"><h2>O nome que você usa</h2>${num(u, 'No dia a dia', esc(S.usado), `<p>${T.usado[u]}</p>`)}<p>${igual ? 'Ele tem o mesmo número do seu nome completo. O que você mostra no dia a dia reforça o seu jeito.' : `O seu nome completo leva ${jeito > 9 ? um(jeito) + ' (de ' + jeito + ')' : jeito} e este leva ${u}. Um mostra a base, o outro mostra o que você pratica quando chamam você assim. Repare em qual dos dois você usa para assinar.`}</p>
+  <form id="outro" novalidate style="margin-top:1.2rem"><label for="n2">Testar outro nome, apelido ou assinatura</label><input id="n2" maxlength="60"><button class="seg">Ver este nome</button><p id="r2" role="status" style="margin-top:.8rem"></p></form></section>
+  <button class="seg" id="novo" style="margin-top:2rem">Fazer com o nome de outra pessoa</button>${AVISO}`;
+  $('#outro').onsubmit = ev => { ev.preventDefault(); const l = separa($('#n2').value).todas; $('#r2').textContent = l.length ? `Número ${um(soma(l))}. ${T.usado[um(soma(l))]}` : 'Escreva um nome com letras.' };
+  $('#novo').onclick = () => { S = { codigo }; doApp.nome = ''; entrada(); scrollTo(0, 0) };
+}
+const $ = (s, e = document) => e.querySelector(s), tela = $('#tela');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const digitos = s => [...String(s)].map(Number), soma = l => l.reduce((a, b) => a + b, 0);
+function passos(n, mestre = true) { while (n > 9 && !(mestre && (n === 11 || n === 22))) n = soma(digitos(n)); return n }
+const um = n => passos(n, false);
+async function abre(codigo) { // textos trancados: só o código da compra abre
+  const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(codigo), 'PBKDF2', false, ['deriveKey']);
+  const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b(COFRE.sal), iterations: 200000, hash: 'SHA-256' }, k0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(COFRE.iv) }, k, b(COFRE.dados))));
+}
+const le = k => { try { return JSON.parse(localStorage.getItem(k)) || {} } catch (e) { return {} } };
+const guarda = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { } };
+const doApp = le('numeroalma_9portas'); // quem já abriu o aplicativo neste navegador não digita de novo
+let S = le(CHAVE), T;
+const codigo = (location.hash.match(/^#([a-z0-9]{8,})(?![a-z0-9])/) || [])[1] || S.codigo || '';
+function campos(d, m, a, comAno) {
+  const o = (l, v) => l.map((x, i) => `<option value="${i + 1}"${i + 1 === v ? ' selected' : ''}>${x}</option>`).join('');
+  return `<div class="campos"${comAno ? '' : ' style="grid-template-columns:1fr 1.6fr"'}><div><label for="dia">Dia</label><select id="dia"><option value="">Dia</option>${o([...Array(31).keys()].map(i => i + 1), d)}</select></div><div><label for="mes">Mês</label><select id="mes"><option value="">Mês</option>${o(MESES, m)}</select></div>${comAno ? `<div><label for="ano">Ano</label><input id="ano" inputmode="numeric" maxlength="4" placeholder="1992" value="${a || ''}"></div>` : ''}</div>`;
+}
+function lerData(comAno) { // devolve [d, m, a] ou o texto do erro
+  const d = +$('#dia').value, m = +$('#mes').value, a = comAno ? +$('#ano').value : 2000, dt = new Date(a, m - 1, d);
+  if (!d || !m) return 'Escolha o dia e o mês.';
+  if (comAno && !(a >= 1900 && a <= new Date().getFullYear())) return 'Escreva o ano com quatro números, como 1992.';
+  if (dt.getMonth() !== m - 1) return 'Essa data não existe. Confira o dia e o mês.';
+  if (dt > new Date()) return 'Essa data ainda não chegou. Confira o ano.';
+  return [d, m, a];
+}
+const semCodigo = () => { tela.innerHTML = `<p class="marca">NÚMERO ALMA</p><div class="abre" style="margin-top:3rem"><h1>${document.title.split(' | ')[0]}</h1><p>Já comprou? Abra pelo link que chegou no seu e-mail.</p></div><a class="botao" href="../">Conhecer a Calculadora 2027</a>` };
+const AVISO = '<p class="mini bloco">A numerologia é uma tradição simbólica, sem comprovação científica. Este conteúdo serve para autoconhecimento e reflexão. Ele não prevê o futuro nem substitui orientação médica, psicológica, jurídica ou financeira. Textos preparados com apoio de inteligência artificial.</p>';
+(async () => {
+  if (!codigo) return semCodigo();
+  try { T = await abre(codigo) } catch (e) { semCodigo(); $('.abre p').textContent = 'Este link não abriu. Tente de novo pelo link que chegou no seu e-mail.'; return }
+  S.codigo = codigo; guarda(CHAVE, S); inicia();
+})();
+
+</script>
+</body>
+</html>
